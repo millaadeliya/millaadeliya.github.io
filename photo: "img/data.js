@@ -9,7 +9,7 @@ const PROFILE = {
   linkedin: "https://www.linkedin.com/in/millaadeliya",
   github: "https://github.com/millaadeliya",
   // Foto: simpan di folder img, pakai latar transparan (.webp atau .png). Kosong = taman data tampil di sana.
-  photo: "img/milla.webp",
+  photo: "milla.webp",
   // CV: isi misalnya "cv-milla.pdf". Selama masih "", tombol Resume tidak ditampilkan.
   resume: "",
 };
