@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milla Adeliya, statistics portfolio</title>
+<meta name="description" content="Projects, experience and awards of Milla Adeliya, Statistics student at ITS.">
+<meta property="og:title" content="Milla Adeliya, statistics portfolio">
+<meta property="og:description" content="Projects, interactive models, experience and awards.">
+<meta name="theme-color" content="#3a1b3c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%233a1b3c'/><g fill='%23cdb8f2'><circle cx='16' cy='9' r='5'/><circle cx='22.700' cy='13.800' r='5'/><circle cx='20.100' cy='21.700' r='5'/><circle cx='11.900' cy='21.700' r='5'/><circle cx='9.300' cy='13.800' r='5'/></g><circle cx='16' cy='16' r='4' fill='%23f6b97f'/></svg>">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#home">Milla Adeliya</a>
+    <nav aria-label="Sections">
+      <a href="#projects">Projects</a><a href="#models">Models</a><a href="#experience">Experience</a><a href="#awards">Awards</a>
+    </nav>
+    <button type="button" id="theme" class="btn icon" aria-label="Switch between light and dark"></button>
+    <a class="btn main" id="mail-top">Email me</a>
+  </div>
+</header>
+<main id="main">
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="name"></h1>
+        <p class="headline" id="headline"></p>
+        <p class="now">Now: <strong id="now"></strong></p>
+        <div class="actions" id="contact"></div>
+      </div>
+      <figure class="panel" id="panel"><div class="garden" id="garden"></div><figcaption id="legend"></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="h-results"><div class="wrap">
+    <h2 id="h-results">Selected results</h2>
+    <dl class="facts" id="facts"></dl>
+  </div></section>
+
+  <section id="projects"><div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Coursework in modeling, forecasting and customer data.</p>
+    <div class="filters" id="project-filters" role="group" aria-label="Filter projects by topic"></div>
+    <div class="cards" id="project-list"></div>
+  </div></section>
+
+  <section id="models" class="tint"><div class="wrap">
+    <h2>Try a model</h2>
+    <p class="lead">Two small versions of methods from my projects. They run on simulated numbers, not on project data.</p>
+    <div class="labs">
+      <article class="lab" aria-labelledby="h-queue">
+        <h3 id="h-queue">Photo studio queue</h3>
+        <p>Set how busy the studio is and see how long customers wait.</p>
+        <div class="controls">
+          <label>Customers per hour <output id="q-arr-o"></output><input type="range" id="q-arr" min="2" max="30" value="14"></label>
+          <label>Minutes per session <output id="q-ser-o"></output><input type="range" id="q-ser" min="3" max="20" value="10"></label>
+          <label>Photo booths <output id="q-c-o"></output><input type="range" id="q-c" min="1" max="6" value="3"></label>
+        </div>
+        <div class="chart" id="q-chart"></div>
+        <p class="result" id="q-result" aria-live="polite"></p>
+        <button type="button" class="btn" id="q-new">Simulate another day</button>
+      </article>
+      <article class="lab" aria-labelledby="h-shock">
+        <h3 id="h-shock">Share price after a shock</h3>
+        <p>An intervention model separates the shock from the usual trend.</p>
+        <div class="controls">
+          <label>First drop <output id="s-drop-o"></output><input type="range" id="s-drop" min="5" max="50" value="30"></label>
+          <label>Shock carried into next month <output id="s-keep-o"></output><input type="range" id="s-keep" min="0" max="100" step="5" value="85"></label>
+        </div>
+        <div class="chart" id="s-chart"></div>
+        <p class="result" id="s-result" aria-live="polite"></p>
+        <button type="button" class="btn" id="s-new">Simulate another share</button>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <h2>Track record</h2>
+    <p class="lead" id="role-summary"></p>
+    <div class="filters" id="role-filters" role="group" aria-label="Filter roles by type"></div>
+    <div class="timeline" id="timeline"></div>
+    <p class="note">The dotted line marks today. Select an organization to see what each role involved.</p>
+  </div></section>
+
+  <section id="awards" class="tint"><div class="wrap split">
+    <div><h2>Awards</h2><ul class="awards" id="award-list"></ul></div>
+    <div><h2>Tools</h2><dl class="tools" id="tools"></dl></div>
+    <div><h2>Education and training</h2><div id="background"></div></div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="close">Have data that needs a careful look? Send me an email.</p>
+    <div class="actions" id="contact-end"></div>
+  </div>
+</footer>
+<div id="tip" hidden></div>
+<noscript><p class="wrap">Turn on JavaScript to see this portfolio.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="models.js"></script>
+</body>
+</html>
