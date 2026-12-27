@@ -21,7 +21,7 @@ $("headline").textContent = PROFILE.headline;
 $("now").textContent = PROFILE.now;
 $("mail-top").href = `mailto:${PROFILE.email}`;
 const links = () => [
-  el("a", { className: "btn main", href: `mailto:${PROFILE.email}`, textContent: "Email me" }),
+  el("a", { className: "btn main", href: `mailto:${PROFILE.email}`, textContent: PROFILE.email }),
   ...(PROFILE.resume ? [el("a", { className: "btn", href: PROFILE.resume, textContent: "Resume" })] : []),
   el("a", { className: "btn", href: PROFILE.linkedin, textContent: "LinkedIn" }),
   el("a", { className: "btn", href: PROFILE.github, textContent: "GitHub" }),
@@ -154,12 +154,17 @@ const topics = [...new Set(PROJECTS.map((p) => p.topic))];
 function drawProjects(topic) {
   $("project-list").replaceChildren(...PROJECTS.filter((p) => !topic || p.topic === topic).map((p) => {
     const card = el("article", { className: "project" },
+      p.image ? el("img", { className: `shot${p.image === "studio.webp" ? " photo-fill" : ""}`, src: p.image, alt: p.alt || p.title }) :
       el("div", { className: "art", innerHTML: `<svg viewBox="0 0 220 160" aria-hidden="true">${ART[p.art] || ART.clusters}</svg>` }),
       el("p", { className: "topic", textContent: p.team ? `${p.topic}, group project` : p.topic }),
       el("h3", { innerHTML: p.title.replace(/\S+-\d+/, "<span class=\"nb\">$&</span>") }),
       el("p", { className: "sum", textContent: p.summary }),
+      ...(p.result ? [el("p", { className: "res", textContent: p.result })] : []),
       el("p", { className: "meta", textContent: `${p.methods.join(", ")}. Built with ${p.tools.join(" and ")}.` }));
-    if (p.repo) card.append(el("a", { href: p.repo, textContent: "View code" }));
+    card.id = p.id;
+    if (p.image) card.classList.add("wide");
+    if (p.links.length) card.append(el("div", { className: "go" }, ...p.links.map((l, i) =>
+      el("a", { className: i ? "btn" : "btn main", href: l.url, target: "_blank", rel: "noopener", textContent: l.text }))));
     card.dataset.cat = TOPIC_COLOR[topics.indexOf(p.topic) % 4];
     return card;
   }));
@@ -169,6 +174,24 @@ filters($("project-filters"), [
   ...topics.map((t, i) => ({ key: t, text: t, cat: TOPIC_COLOR[i % 4], count: PROJECTS.filter((p) => p.topic === t).length })),
 ], drawProjects);
 drawProjects(null);
+
+// Direct links such as #paddy open that project, once its picture has a size
+const goToHash = () => {
+  if (!PROJECTS.some((p) => `#${p.id}` === location.hash)) return;
+  if (!$(location.hash.slice(1))) $("project-filters").firstChild.click();
+  document.querySelectorAll(".project.here").forEach((n) => n.classList.remove("here"));
+  const card = $(location.hash.slice(1));
+  card.classList.add("here");
+  card.scrollIntoView();
+};
+addEventListener("load", goToHash);
+addEventListener("hashchange", goToHash);
+
+if (PHOTOS.length) {
+  $("photos").hidden = false;
+  $("photo-list").append(...PHOTOS.map((p) => el("figure", {},
+    el("img", { src: p.file, alt: p.caption, loading: "lazy" }), el("figcaption", { textContent: p.caption }))));
+}
 
 // Timeline, one row per organization
 const first = Math.min(...EDUCATION.map((e) => month(e.start)), ...ROLES.map((r) => month(r.start)));
