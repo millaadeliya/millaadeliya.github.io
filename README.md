@@ -17,7 +17,6 @@ Interactive portfolio of projects, experience and awards.
 | Project | Methods | Tools |
 |---|---|---|
 | Paddy yield prediction | LightGBM, Deep Kernel Learning, TabM, TabDPT, PCA, SHAP | Python |
-| Heart attack risk classification | Six classifiers, Boruta | R Shiny |
 | Grocery basket recommendation | Apriori, Random Forest, XGBoost | R Shiny |
 | Grocery campaigns and coupons | Statistical data analysis | Python |
 | Online shopper purchasing intention | PCA, K-Means, LDA, Logistic Regression | Python |
@@ -34,8 +33,8 @@ Interactive portfolio of projects, experience and awards.
 | `style.css` | Colors, type and layout, in light and dark mode |
 | `app.js` | Garden, projects, filters and timeline |
 | `models.js` | The two interactive models |
-| `img/` | Portrait with a transparent background |
-| `fonts/` | Unbounded and Figtree, both under the SIL Open Font License |
+| `*.webp` | Portrait and project pictures |
+| `*.woff2` | Unbounded and Figtree, both under the SIL Open Font License |
 
 Built with plain HTML, CSS and JavaScript, and hosted on GitHub Pages.
 
